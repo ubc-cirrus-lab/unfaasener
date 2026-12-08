@@ -1,3 +1,4 @@
+import ast
 from sklearn import datasets
 import base64
 import json
@@ -24,7 +25,7 @@ def getInput(request):
     routingEntity = DSclient.get(key=routingKey)
     active = routingEntity["active"]
     activeRouting = "routing" + "_" + str(active)
-    routing = eval(routingEntity[activeRouting])
+    routing = ast.literal_eval(routingEntity[activeRouting])
     # routing = eval(routingEntity["routing"])
     finalRouting = ""
     for function in routing:

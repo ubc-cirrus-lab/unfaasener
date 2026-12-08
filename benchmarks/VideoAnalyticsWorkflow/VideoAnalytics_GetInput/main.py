@@ -1,3 +1,4 @@
+import ast
 import base64
 import json
 import datetime
@@ -31,7 +32,7 @@ def get(request):
     routingEntity = DSclient.get(key=routingKey)
     active = routingEntity['active']
     activeRouting = f'routing_{active}'
-    routing = eval(routingEntity[activeRouting])
+    routing = ast.literal_eval(routingEntity[activeRouting])
     finalRouting = ''
     for function in routing:
         functionArray = np.array(function)
