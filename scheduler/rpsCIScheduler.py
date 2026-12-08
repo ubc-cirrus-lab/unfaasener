@@ -241,7 +241,8 @@ class CIScheduler:
                             finalDecision[function], vmOffset
                         )
             for function in range(len(finalDecision)):
-                finalDecision[function] = list(finalDecision[function])
+                # Plain floats keep str() parseable by ast.literal_eval (numpy 2 prints np.float64(...))
+                finalDecision[function] = [float(v) for v in finalDecision[function]]
             self.routing["routing" + "_" + str(percent)] = str(finalDecision)
             prevDecision = str(finalDecision)
             print(

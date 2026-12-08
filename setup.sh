@@ -8,7 +8,7 @@ else
     echo "Error: Julia is not installed on your system."
     echo "Do you want to install Julia? (y/n)"
     read installJulia
-    if [ $installJulia == "y" ]
+    if [ "$installJulia" == "y" ]
     then
         if [ "$(uname)" == "Linux" ] && [ "$(uname -m)" == "x86_64" ]
         then
@@ -48,7 +48,7 @@ else
     echo "pip is not installed"
     echo "Do you want to install pip? (y/n)"
     read installPip
-    if [ $installPip == "y" ]
+    if [ "$installPip" == "y" ]
     then
         sudo apt install -y python3-pip
     else
